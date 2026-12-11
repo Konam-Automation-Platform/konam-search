@@ -1,5 +1,4 @@
 import pytest
-
 from konam_search.deep_public import (
     CatalogueResponse,
     DiscoveryRejected,
