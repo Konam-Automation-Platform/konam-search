@@ -88,7 +88,7 @@ async def search(
         raise HTTPException(status_code=422, detail="Search query must contain non-whitespace text.")
     if date_from and date_to:
         start = date_from if date_from.tzinfo else date_from.replace(tzinfo=UTC)
-        end = date_to if date_to.tzinfo else date_to.replace(tzinfo=timezone.utc)
+        end = date_to if date_to.tzinfo else date_to.replace(tzinfo=UTC)
         if start > end:
             raise HTTPException(status_code=422, detail="'from' must be earlier than or equal to 'to'.")
 
