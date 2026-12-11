@@ -9,9 +9,10 @@ import asyncio
 import ipaddress
 import re
 import socket
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from html.parser import HTMLParser
-from typing import Awaitable, Callable, Protocol
+from typing import ClassVar, Protocol
 from urllib.parse import urlsplit, urlunsplit
 
 MAX_BODY_BYTES = 1_000_000
@@ -28,11 +29,11 @@ class DNSResolver(Protocol):
 
 
 class PageFetcher(Protocol):
-    async def fetch(self, url: str, *, user_agent: str, max_bytes: int) -> "FetchResponse": ...
+    async def fetch(self, url: str, *, user_agent: str, max_bytes: int) -> FetchResponse: ...
 
 
 class DocumentSink(Protocol):
-    async def upsert(self, document: "SurfaceDocument") -> None: ...
+    async def upsert(self, document: SurfaceDocument) -> None: ...
 
 
 @dataclass(frozen=True)
@@ -121,7 +122,7 @@ async def validate_public_destination(url: str, resolver: DNSResolver | None = N
 
 
 class _HTMLTextExtractor(HTMLParser):
-    BLOCKED = {"script", "style", "noscript", "svg", "template"}
+    BLOCKED: ClassVar[set[str]] = {"script", "style", "noscript", "svg", "template"}
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -138,9 +139,12 @@ class _HTMLTextExtractor(HTMLParser):
             self._in_title = True
         if tag.lower() in self.BLOCKED:
             self._blocked += 1
-        if tag.lower() == "meta" and values.get("name", "").lower() == "description":
-            if not self.description:
-                self.description = values.get("content", "").strip()[:500]
+        if (
+            tag.lower() == "meta"
+            and values.get("name", "").lower() == "description"
+            and not self.description
+        ):
+            self.description = values.get("content", "").strip()[:500]
         if tag.lower() == "link" and "canonical" in values.get("rel", "").lower().split():
             self.canonical = values.get("href", "").strip()
 
