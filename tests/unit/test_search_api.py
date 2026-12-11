@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi.testclient import TestClient
 
@@ -18,7 +18,7 @@ class SampleProvider:
             snippet="A public example document.",
             source_type=SourceType.SURFACE,
             content_type="text/html",
-            discovered_at=datetime(2026, 1, 1, tzinfo=timezone.utc),
+            discovered_at=datetime(2026, 1, 1, tzinfo=UTC),
             relevance=0.92,
         )
         return ([item][offset : offset + limit], 1)
