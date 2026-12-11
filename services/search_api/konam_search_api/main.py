@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import FastAPI, HTTPException, Path as PathParam, Query, Request
 from fastapi.responses import FileResponse
 
 from . import __version__
@@ -77,7 +77,7 @@ async def search(
     q: Annotated[str, Query(min_length=1, max_length=200)],
     source: SourceType = SourceType.ALL,
     content_type: Annotated[str | None, Query(alias="type", max_length=100)] = None,
-    date_from: Annotated[datetime | None, Query(alias="from_")] = None,
+    date_from: Annotated[datetime | None, Query(alias="from")] = None,
     date_to: Annotated[datetime | None, Query(alias="to")] = None,
     page: Annotated[int, Query(ge=1, le=100_000)] = 1,
     page_size: Annotated[int, Query(ge=1, le=50)] = 10,
@@ -112,7 +112,7 @@ async def search(
 
 
 @app.get("/api/v1/documents/{document_id}", tags=["search"])
-async def document(document_id: Annotated[str, Query(min_length=1, max_length=200)], request: Request):
+async def document(document_id: Annotated[str, PathParam(min_length=1, max_length=200)], request: Request):
     provider: SearchProvider = get_provider(request)
     result = await provider.get_document(document_id)
     if result is None:
