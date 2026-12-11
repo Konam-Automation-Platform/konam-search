@@ -56,7 +56,7 @@ def test_search_enforces_page_size_limit() -> None:
 def test_search_rejects_reversed_date_range() -> None:
     response = client.get(
         "/api/v1/search",
-        params={"q": "energy", "from_": "2026-02-01T00:00:00Z", "to": "2026-01-01T00:00:00Z"},
+        params={"q": "energy", "from": "2026-02-01T00:00:00Z", "to": "2026-01-01T00:00:00Z"},
     )
     assert response.status_code == 422
 
