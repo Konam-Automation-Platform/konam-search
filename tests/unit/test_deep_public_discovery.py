@@ -1,7 +1,10 @@
 import pytest
 
 from konam_search.deep_public import (
-    CatalogueResponse, DiscoveryRejected, PublicCatalogue, PublicDeepDiscovery,
+    CatalogueResponse,
+    DiscoveryRejected,
+    PublicCatalogue,
+    PublicDeepDiscovery,
 )
 
 
