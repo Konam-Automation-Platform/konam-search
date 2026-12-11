@@ -4,7 +4,6 @@ from fastapi.testclient import TestClient
 from konam_search_api.main import app
 from konam_search_api.schemas import SearchResult, SourceType
 
-
 client = TestClient(app)
 
 
