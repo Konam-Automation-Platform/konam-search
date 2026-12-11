@@ -1,5 +1,4 @@
 import pytest
-
 from konam_search.surface import (
     CrawlRejected,
     FetchResponse,
