@@ -1,10 +1,11 @@
 """Konam Search API application."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import FastAPI, HTTPException, Path as PathParam, Query, Request
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import Path as PathParam
 from fastapi.responses import FileResponse
 
 from . import __version__
@@ -86,7 +87,7 @@ async def search(
     if not query:
         raise HTTPException(status_code=422, detail="Search query must contain non-whitespace text.")
     if date_from and date_to:
-        start = date_from if date_from.tzinfo else date_from.replace(tzinfo=timezone.utc)
+        start = date_from if date_from.tzinfo else date_from.replace(tzinfo=UTC)
         end = date_to if date_to.tzinfo else date_to.replace(tzinfo=timezone.utc)
         if start > end:
             raise HTTPException(status_code=422, detail="'from' must be earlier than or equal to 'to'.")
