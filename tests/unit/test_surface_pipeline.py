@@ -1,8 +1,12 @@
 import pytest
 
 from konam_search.surface import (
-    CrawlRejected, FetchResponse, SurfaceCrawlPipeline,
-    extract_document, normalize_url, validate_public_destination,
+    CrawlRejected,
+    FetchResponse,
+    SurfaceCrawlPipeline,
+    extract_document,
+    normalize_url,
+    validate_public_destination,
 )
 
 
