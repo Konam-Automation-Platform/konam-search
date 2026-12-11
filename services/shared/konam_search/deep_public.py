@@ -75,7 +75,7 @@ def _text(element: ElementTree.Element | None) -> str:
 
 
 def _xml_entries(body: bytes, kind: str) -> list[dict[str, str]]:
-    if re.search(br"<!\\s*(DOCTYPE|ENTITY)", body, flags=re.IGNORECASE):
+    if re.search(br"<!\s*(DOCTYPE|ENTITY)", body, flags=re.IGNORECASE):
         raise DiscoveryRejected("DTD and entity declarations are not accepted.")
     try:
         root = ElementTree.fromstring(body)
