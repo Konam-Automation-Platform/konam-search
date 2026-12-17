@@ -64,3 +64,8 @@ See:
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE).
+
+## Governance
+
+- [Project Governance](docs/governance/PROJECT_GOVERNANCE.md)
+- [Inherited KONAM and KAP Policies](docs/governance/INHERITED_POLICIES.md)
